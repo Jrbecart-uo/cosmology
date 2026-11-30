@@ -428,3 +428,26 @@ If it goes away because a nonzero sum is measured, the CPT mirror could be dead.
 
 **Effect on the bet in section 4: none yet.** This adds a second, independent way
 the CPT-mirror story could die within about 10–15 years.
+
+## 11. What can be proved: a machine-checked beginning, and the ways around it
+
+Added 2026-11-30. Details, proofs and limits: https://github.com/Jrbecart-uo/bgv-lean (Lean 4, 52 theorems).
+
+- **Established mathematics, now machine-checked.** The Borde–Guth–Vilenkin theorem (2003): a universe expanding on
+  average cannot be extended indefinitely into the past along geodesics. To our knowledge this is its first
+  machine-checked proof; the search behind that statement is documented in the repository.
+- **The exits (homogeneous universes, general relativity).** No beginning requires either exotic energy
+  (ρ + P < 0) driving a bounce in flat or open space, or closed space with vacuum-like energy at the bounce, or
+  physics outside those assumptions.
+- **Closed exit and data.** A closed bounce leaves |Ω_K| ≥ 10⁻³ today only if inflation lasted at most about 3.5
+  e-folds beyond the minimum (constant H, instant reheating assumed). Measured: +0.0007 ± 0.0019 (Planck 2018 with
+  lensing and BAO), +0.0023 ± 0.0011 (DESI DR2 with CMB). Same narrow window as section 9.
+- **Flat exit.** If negative energy is limited as quantum inequalities limit it (a heuristic), the bounce lasts
+  tens of Planck times: a quantum-gravity question.
+- **Quantum door (speculation).** No-boundary and tunnelling share one minisuperspace calculation whose exponent
+  is the de Sitter entropy, taken with opposite signs. Bare no-boundary favours minimal inflation and large
+  curvature; tunnelling favours long inflation. Observed flatness leans to the tunnelling sign. Both proposals are
+  disputed (Feldbrugge–Lehners–Turok 2017 and replies), and the no-boundary/little-inflation tension is long known
+  (Vilenkin; Hartle–Hawking–Hertog 2008 on volume weighting).
+- This updates hypotheses 1 and 2 of section 3 only in this sense: the data-based preference between them is now
+  quantified in a toy model. It does not change the credences of section 4.

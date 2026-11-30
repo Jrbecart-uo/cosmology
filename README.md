@@ -16,6 +16,7 @@ guesses.
 |---|---|
 | `before_big_bang.md` | The main note, in 10 sections: what is known, inflation, seven hypotheses for what came before, a personal bet, how to think about "no time", and three data tests (below). |
 | `before_the_bang.html`, `before_the_bang.fr.html` | The popular-science page in English and French: timeline, sketches of the seven stories, animations, an interactive "which stories survive?" lab, and a section on what has been proved by computer. Open in any browser; keep the `quantum_*.png` files next to the page. |
+| `imagine.html`, `imagine.fr.html` (built by `imagine_build.py`) | A companion page for everyone: five everyday pictures you can play with (a road that runs out, three doors, a balloon, a ball and a hill, and the big numbers made concrete), with what is proved, measured or guessed marked on each. No equations. |
 | `ns_r.py` → `ns_r.png` | Slow-roll predictions (n_s, r) for standard inflation models vs current CMB limits (note section 8). |
 | `lowl_cutoff.py` → `lowl_cutoff.png` | Fits a "just enough inflation" large-scale cutoff to the Planck 2018 low-ℓ temperature spectrum with CAMB, with anomaly p-values and an E-mode forecast (section 9). |
 | `neutrino_mass.py` → `neutrino_mass.png` | Neutrino-mass observables vs the CPT-mirror universe's massless-neutrino prediction, with DESI, KATRIN and KamLAND-Zen limits (section 10). |

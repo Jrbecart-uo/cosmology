@@ -449,5 +449,5 @@ Added 2026-11-30. Details, proofs and limits: https://github.com/Jrbecart-uo/bgv
   curvature; tunnelling favours long inflation. Observed flatness leans to the tunnelling sign. Both proposals are
   disputed (Feldbrugge–Lehners–Turok 2017 and replies), and the no-boundary/little-inflation tension is long known
   (Vilenkin; Hartle–Hawking–Hertog 2008 on volume weighting).
-- This updates hypotheses 1 and 2 of section 3 only in this sense: the data-based preference between them is now
+- This updates the first two rows of the table in section 3 (no-boundary, tunnelling) only in this sense: the data-based preference between them is now
   quantified in a toy model. It does not change the credences of section 4.

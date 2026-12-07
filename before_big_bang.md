@@ -435,13 +435,20 @@ Added 2026-11-30. Details, proofs and limits: https://github.com/Jrbecart-uo/bgv
 
 - **Established mathematics, now machine-checked.** The Borde–Guth–Vilenkin theorem (2003): a universe expanding on
   average cannot be extended indefinitely into the past along geodesics. To our knowledge this is its first
-  machine-checked proof; the search behind that statement is documented in the repository.
+  machine-checked proof; the search behind that statement is documented in the repository. Limits: the proof
+  works in one coordinate chart (the extension to geodesics crossing several charts is the standard argument, not
+  formalised), and no human expert has yet reviewed whether the Lean statements match the paper.
 - **The exits (homogeneous universes, general relativity).** No beginning requires either exotic energy
-  (ρ + P < 0) driving a bounce in flat or open space, or closed space with vacuum-like energy at the bounce, or
-  physics outside those assumptions.
+  (ρ + P < 0, a failure of the null energy condition) driving a bounce in flat or open space, or closed space with
+  vacuum-like energy at the bounce (ρ + 3P ≤ 0 there, as a cosmological constant gives), or physics outside those
+  assumptions.
 - **Closed exit and data.** A closed bounce leaves |Ω_K| ≥ 10⁻³ today only if inflation lasted at most about 3.5
   e-folds beyond the minimum (constant H, instant reheating assumed). Measured: +0.0007 ± 0.0019 (Planck 2018 with
-  lensing and BAO), +0.0023 ± 0.0011 (DESI DR2 with CMB). Same narrow window as section 9.
+  lensing and BAO), +0.0023 ± 0.0011 (DESI DR2 with CMB). Same narrow window as section 9. Both values sit on
+  the open side. A closed Ω_K ≤ −10⁻³ is about 0.9σ from the first and about 3σ from the second (Gaussian
+  approximation), so if the DESI + CMB value holds, the observable version of the closed exit is already
+  disfavoured. That combination is also the one in tension with ΛCDM elsewhere (sections 8 and 10), so this is a
+  watch item, not a verdict.
 - **Flat exit.** If negative energy is limited as quantum inequalities limit it (a heuristic), the bounce lasts
   tens of Planck times: a quantum-gravity question.
 - **Quantum door (speculation).** No-boundary and tunnelling share one minisuperspace calculation whose exponent

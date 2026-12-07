@@ -153,6 +153,13 @@ footer p { margin: 0; }
 .readout b { color: var(--warm); font-weight: 600; }
 .ladder { display: grid; gap: 0.7rem; padding: 0; margin: 0; list-style: none; max-width: 70ch; }
 .ladder li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; }
+#hill-scroll svg { display: block; max-width: 760px; margin: 0 auto; }
+.bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.bars .bl, .bars .bs { font: 500 0.78rem/1.3 var(--mono); text-align: center; }
+.bars .bs { color: var(--muted); }
+.bars .track { height: 3rem; border: 1px solid var(--hair); border-radius: 4px; padding: 2px; margin: 0.4rem 0; }
+.bars .fill { height: 100%; width: 2%; background: var(--warm); border-radius: 3px; transition: width 0.4s ease; }
+@media (prefers-reduced-motion: reduce) { .bars .fill { transition: none; } }
 .backlink { font: 500 0.78rem/1 var(--mono); letter-spacing: 0.06em; color: var(--cold); }
 .links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; }
 @media (max-width: 760px) { .tiles, .doors { grid-template-columns: minmax(0, 1fr); } .ladder li { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; } }
@@ -165,7 +172,7 @@ footer p { margin: 0; }
   <div class="eyebrow">A companion to Before the Bang · November 2026</div>
   <div class="links"><a class="backlink" href="before_the_bang.html">← Back to Before the Bang</a><a class="lang" href="imagine.fr.html" hreflang="fr" lang="fr">Version française →</a></div>
   <h1>The beginning, <span>in pictures</span></h1>
-  <p class="lede">No equations. Five everyday pictures you can play with, for five ideas about how the universe began. Each one says what is solid and what is a guess.</p>
+  <p class="lede">No equations. Four pictures you can play with, the big numbers made concrete, and what a computer can and cannot check. Each part says what is solid and what is a guess.</p>
   <div class="key">
     <span style="--c: var(--solid)">Proved, and checked by computer</span>
     <span style="--c: var(--support)">Measured</span>
@@ -178,12 +185,12 @@ footer p { margin: 0; }
     <div class="eyebrow">1 · The road that runs out <span class="tag" style="--c: var(--solid)">proved, checked by computer</span></div>
     <h2 id="h-road">Walk backwards along a ray of light, and you run out of road</h2>
     <p>The universe is expanding: galaxies drift apart, like raisins in rising bread. Run the film backwards and everything crowds together.</p>
-    <p>Now imagine walking backwards along a ray of light, counting your steps. You might expect that you could walk forever. A theorem from 2003 says you cannot. The further back you go, the more history each step covers, and the total number of steps is finite. However far you rewind, the counter never passes a fixed limit.</p>
+    <p>Now imagine walking backwards along a ray of light, counting your steps. You might expect that you could walk forever. A theorem from 2003 says you cannot, as long as the universe has been expanding, on average, all along. The further back you go, the more history each step covers, and the total number of steps is finite. However far you rewind, the counter never passes a fixed limit.</p>
   </div>
   <figure>
     <div class="slider"><label for="s-road">How far back do you rewind?</label><input type="range" id="s-road" min="0" max="12" step="0.1" value="0"></div>
-    <div class="scroll"><svg viewBox="0 0 900 200" role="img" aria-labelledby="road-desc">
-      <desc id="road-desc">Now imagine walking backwards along a ray of light, counting your steps. You might expect that you could walk forever. A theorem from 2003 says you cannot. The further back you go, the more history each step covers, and the total number of steps is finite. However far you rewind, the counter never passes a fixed limit.</desc>
+    <div class="scroll" id="road-scroll"><svg viewBox="0 0 900 200" role="img" aria-labelledby="road-desc">
+      <desc id="road-desc">Now imagine walking backwards along a ray of light, counting your steps. You might expect that you could walk forever. A theorem from 2003 says you cannot, as long as the universe has been expanding, on average, all along. The further back you go, the more history each step covers, and the total number of steps is finite. However far you rewind, the counter never passes a fixed limit.</desc>
       <g id="gal"></g>
       <line x1="80" y1="150" x2="840" y2="150" stroke="var(--hair)" stroke-width="6" stroke-linecap="round"/>
       <line id="road-done" x1="840" y1="150" x2="840" y2="150" stroke="var(--warm)" stroke-width="6" stroke-linecap="round"/>
@@ -194,7 +201,7 @@ footer p { margin: 0; }
       <text id="walker-t" x="840" y="130" text-anchor="middle" font-size="12">you</text>
     </svg></div>
     <p class="readout" id="r-road" aria-live="polite"></p>
-    <figcaption>Each notch of the slider is one more shrinking of the universe by a factor of about 2.7. The road is drawn for the simplest case, a universe that stretches at a steady rate.</figcaption>
+    <figcaption>The slider runs through twelve shrinkings of the universe, each by a factor of about 2.7. The road is drawn for the simplest case, a universe that stretches at a steady rate.</figcaption>
   </figure>
   <div class="prose"><p>That is all the theorem says: the road has an edge. It does not say what is at the edge, or whether anything lies beyond it.</p></div>
 </section>
@@ -203,7 +210,7 @@ footer p { margin: 0; }
   <div class="prose">
     <div class="eyebrow">2 · Three doors <span class="tag" style="--c: var(--solid)">proved, checked by computer</span></div>
     <h2 id="h-doors">If there was no beginning, the universe must have used one of three doors</h2>
-    <p>Suppose you refuse to accept a beginning. Then, for a universe that looks the same everywhere, the mathematics leaves three ways out, and each has a price.</p>
+    <p>Suppose you refuse to accept a beginning. The road of picture 1 only runs out if the universe was expanding all along, so a way out needs a universe that was not always expanding, or rules other than ours. For a universe that looks the same everywhere, the mathematics leaves three ways out, and each has a price.</p>
   </div>
   <div class="doors">
     <div class="door">
@@ -213,7 +220,7 @@ footer p { margin: 0; }
         <path d="M60 100 q10 -14 20 0 q10 14 20 0 q10 -14 20 0 q10 14 20 0" fill="none" stroke="var(--warm)" stroke-width="2"/>
         <circle cx="100" cy="84" r="7" fill="var(--warm)"/>
       </svg>
-      <h3>Door 1: the trampoline</h3><p>The universe was shrinking, then bounced. In ordinary flat space a bounce needs a kind of energy that pushes outward the harder it is squeezed. Nothing ordinary does that.</p><p class="price"><b>Price:</b> exotic energy. If it obeys the usual quantum limits, the bounce is over in a few tens of the shortest meaningful instants of time, where our theory of gravity stops working.</p>
+      <h3>Door 1: the trampoline</h3><p>The universe was shrinking, then bounced. In flat space a bounce needs a kind of energy that gets thinner when space is squeezed, instead of denser like everything ordinary. Nothing ordinary behaves like that.</p><p class="price"><b>Price:</b> exotic energy. If it obeys the limits quantum physics is thought to put on such energy, the bounce is over in a few tens of the shortest meaningful instants of time, where our theory of gravity stops working. (That duration is an estimate, not a theorem.)</p>
     </div>
     <div class="door">
       <svg viewBox="0 0 200 120" aria-hidden="true">
@@ -253,7 +260,7 @@ footer p { margin: 0; }
     <p class="readout" id="r-bal" aria-live="polite"></p>
     <figcaption>The orange piece is the part of space we can see. The curve is the balloon, drawn to scale. The numbers come from the checked formula.</figcaption>
   </figure>
-  <div class="prose"><p>Today's measurements see no such curvature, and lean very slightly the other way. So if door 2 is the right one, the stretching went on long enough to hide it.</p></div>
+  <div class="prose"><p>Today's measurements see no such curvature. If anything they lean the other way, toward space curved like a saddle rather than a ball. So if door 2 is the right one, the stretching went on long enough to hide it.</p></div>
 </section>
 
 <section aria-labelledby="h-hill">
@@ -264,14 +271,15 @@ footer p { margin: 0; }
   </div>
   <figure>
     <div class="figbar"><button type="button" class="play" id="hill-play">▶ Play</button></div>
-    <div class="scroll"><svg viewBox="0 0 900 230" role="img" aria-labelledby="hill-desc">
+    <div class="scroll" id="hill-scroll"><svg viewBox="250 0 650 230" role="img" aria-labelledby="hill-desc">
       <desc id="hill-desc">In the quantum world a ball that lacks the energy to roll over a hill can still, occasionally, turn up on the other side. It tunnels. Two famous proposals say the whole universe began like that: it had no smaller size to come from, and simply appeared at its smallest allowed size, already growing.</desc>
-      <path d="M60 190 L330 190 C420 190 420 60 500 60 C580 60 590 190 660 190 L860 215" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M300 190 L330 190 C420 190 420 60 500 60 C580 60 590 190 660 190 L860 215" fill="none" stroke="var(--ink)" stroke-width="2"/>
       <path d="M330 190 C420 190 420 60 500 60 C580 60 590 190 660 190 Z" fill="var(--hair)" opacity="0.55"/>
-      <text x="495" y="212" text-anchor="middle" font-size="12" style="fill: var(--muted)">sizes the universe is not allowed to have</text>
-      <text x="120" y="215" text-anchor="middle" font-size="13" style="fill: var(--muted)">nothing</text>
+      <text x="495" y="212" text-anchor="middle" font-size="12" style="fill: var(--muted)">sizes a classical universe cannot have</text>
+      <text x="318" y="215" text-anchor="middle" font-size="13" style="fill: var(--muted)">nothing</text>
+      <text x="860" y="24" text-anchor="end" font-size="12" style="fill: var(--muted)">size of the universe →</text>
       <text x="770" y="170" text-anchor="middle" font-size="13" style="fill: var(--muted)">a small universe, growing</text>
-      <circle id="hill-ball" cx="120" cy="180" r="9" fill="var(--warm)"/>
+      <circle id="hill-ball" cx="318" cy="180" r="9" fill="var(--warm)"/>
     </svg></div>
     <figcaption>The two proposals use the same hill. They differ in one sign in the rulebook, and that one sign reverses what they predict.</figcaption>
   </figure>
@@ -282,16 +290,10 @@ footer p { margin: 0; }
         <button type="button" id="rule-t" aria-pressed="false">Tunnelling (Vilenkin)</button>
       </div>
     </div>
-    <div class="scroll"><svg viewBox="0 0 900 150" role="img" aria-labelledby="r-rule">
-      <text x="230" y="24" text-anchor="middle" font-size="13">a little stretching</text>
-      <text x="670" y="24" text-anchor="middle" font-size="13">a lot of stretching</text>
-      <rect x="70" y="40" width="320" height="56" rx="4" fill="none" stroke="var(--hair)"/>
-      <rect x="510" y="40" width="320" height="56" rx="4" fill="none" stroke="var(--hair)"/>
-      <rect id="bar-s" x="72" y="42" width="316" height="52" rx="4" fill="var(--warm)"/>
-      <rect id="bar-l" x="512" y="42" width="6" height="52" rx="3" fill="var(--warm)"/>
-      <text id="bar-st" x="230" y="124" text-anchor="middle" font-size="12" style="fill: var(--muted)"></text>
-      <text id="bar-lt" x="670" y="124" text-anchor="middle" font-size="12" style="fill: var(--muted)"></text>
-    </svg></div>
+    <div class="bars" aria-hidden="true">
+      <div><div class="bl">a little stretching</div><div class="track"><div class="fill" id="bar-s"></div></div><div class="bs" id="bar-st"></div></div>
+      <div><div class="bl">a lot of stretching</div><div class="track"><div class="fill" id="bar-l"></div></div><div class="bs" id="bar-lt"></div></div>
+    </div>
     <p class="readout" id="r-rule" aria-live="polite"></p>
   </figure>
   <div class="prose"><p>Nobody knows whether either rulebook is right. Specialists still argue about whether they are even consistent. What we checked by computer is the calculation the two share.</p></div>
@@ -303,10 +305,10 @@ footer p { margin: 0; }
     <h2 id="h-num">The numbers in this story, turned into things you can picture</h2>
   </div>
   <div class="tiles">
-    <div class="tile"><div class="what">The shortest instant</div><div class="big">0.000…001 s, with 43 zeros</div><p>The Planck time, below which our idea of time itself is in doubt. A bounce lasting twenty of them is to one second as one second is to two million billion billion times the age of the universe.</p></div>
-    <div class="tile"><div class="what">One step of stretching</div><div class="big">× 2.7, sixty-one times</div><p>Physicists count inflation in steps that each multiply sizes by about 2.7. Sixty-one steps turn a grain of sand into something thirteen times wider than the distance to the Andromeda galaxy.</p></div>
+    <div class="tile"><div class="what">The shortest instant</div><div class="big">0.000…0005 s: 43 zeros after the point</div><p>The Planck time, below which our idea of time itself is in doubt. A bounce lasting twenty of them is to one second as one second is to two million billion billion times the age of the universe.</p></div>
+    <div class="tile"><div class="what">One step of stretching</div><div class="big">× 2.7, sixty-one times</div><p>Physicists count inflation in steps that each multiply sizes by about 2.7. Sixty-one steps turn a 1 mm grain of sand into something thirteen times wider than the distance to the Andromeda galaxy.</p></div>
     <div class="tile"><div class="what">A billion zeros</div><div class="big">35 years to write down</div><p>The odds in picture 4 are 1 followed by about a billion zeros. Writing that number at one digit per second, without sleeping, would take about 35 years. Printed, it fills roughly a thousand books.</p></div>
-    <div class="tile"><div class="what">How flat space is</div><div class="big">curvature below 0.004</div><p>If space is a balloon, it is at least five times wider than everything we can see. On the Earth, that is like knowing only a region about 1,300 km across and trying to tell that the planet is round.</p></div>
+    <div class="tile"><div class="what">How flat space is</div><div class="big">curvature below 0.004</div><p>If space is a balloon, it is at least five times wider than everything we can see. On the Earth, that is like knowing only a region about 2,600 km across and trying to tell that the planet is round.</p></div>
   </div>
 </section>
 
@@ -331,11 +333,12 @@ footer p { margin: 0; }
 
 <script>
 (function () {
-  var S = {"r1": "You have rewound until the universe was <b>{f}</b> times smaller. Your step counter shows <b>{p}%</b> of its limit. {m}", "r1m0": "Still plenty of road, it seems.", "r1m1": "The counter is slowing down.", "r1m2": "You keep rewinding, but the counter has almost stopped. This is the edge: the road cannot be continued.", "r3": "Curvature left today: <b>{c}</b>. The balloon's radius is <b>{n}</b> times the distance to the farthest things we can see. That is like knowing a patch of the Earth about <b>{km}</b> across. {v}", "r3s": "Curvature left today: <b>{c}</b>. The balloon would be smaller than the distance we can see: we could look all the way around it. {v}", "v0": "We would already have noticed: this much curvature is ruled out by measurements.", "v1": "Just below what has been measured so far. The coming surveys could see it.", "v2": "At the very edge of what could ever be measured.", "v3": "Too flat to detect, ever. The balloon would be there, and we could never know.", "km": "km", "bar_fav": "favoured", "bar_dis": "disfavoured", "r4_hh": "This rule prefers universes that were stretched <b>as little as possible</b>, so they should look noticeably curved. A universe as flat as ours is disfavoured by a factor of 1 followed by about <b>a billion zeros</b>. Either the rule is wrong, or something else forces a long stretch.", "r4_t": "This rule prefers universes that were stretched <b>as much as possible</b>, so they should look perfectly flat, as ours does. That fits what we see. But it also means the curvature test can never confirm it.", "dec": ".", "thou": ","};
+  var S = {"r1": "You have rewound until the universe was <b>{f}</b> times smaller. Your step counter shows <b>{p}%</b> of its limit. {m}", "r1z": "You are at today. Move the slider to run the film backwards.", "r1m0": "Still plenty of road, it seems.", "r1m1": "The counter is slowing down.", "r1m2": "You keep rewinding, but the counter has almost stopped. This is the edge: the road cannot be continued.", "r3": "Curvature left today: <b>{c}</b>. The balloon's radius is <b>{n}</b> times the distance to the farthest things we can see. That is like knowing a patch of the Earth about <b>{km}</b> across. {v}", "r3s": "Curvature left today: <b>{c}</b>. The balloon would be smaller than the distance we can see: we could look all the way around it. {v}", "v0": "We would already have noticed: this much curvature is ruled out by measurements.", "v1": "Allowed by the older limits, but the newest combined data already lean against it. Coming surveys could settle it.", "v2": "At the very edge of what could ever be measured.", "v3": "Too flat to detect, ever. The balloon would be there, and we could never know.", "km": "km", "bar_fav": "favoured", "bar_dis": "disfavoured", "r4_hh": "This rule prefers universes that were stretched <b>as little as possible</b>, so they should look noticeably curved. A universe as flat as ours is disfavoured by a factor of 1 followed by about <b>a billion zeros</b>. Either the rule is wrong, or something else forces a long stretch.", "r4_t": "This rule prefers universes that were stretched <b>as much as possible</b>, so they should look perfectly flat, as ours does. That fits what we see. But it also means the curvature test can never confirm it.", "dec": ".", "thou": ","};
   var $ = function (id) { return document.getElementById(id); };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function num(x, d) { return x.toFixed(d).replace(".", S.dec); }
   function big(x) {                       // 12345 -> 12,345 ; large -> words-free scientific
+    if (x >= 1000) { var g = Math.pow(10, Math.floor(Math.log10(x)) - 1); x = Math.round(x / g) * g; }
     if (x < 1e6) return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, S.thou);
     var e = Math.floor(Math.log10(x)); return num(x / Math.pow(10, e), 1) + " × 10" + sup(e);
   }
@@ -344,6 +347,7 @@ footer p { margin: 0; }
     if (x >= 0.01) return num(x, x >= 0.1 ? 1 : 2);
     var e = Math.floor(Math.log10(x)); return num(x / Math.pow(10, e), 1) + " × 10" + sup(e);
   }
+  function follow(id, x, x0, w) { var sc = $(id); sc.scrollLeft = (x - x0) / w * sc.scrollWidth - sc.clientWidth / 2; }
   function fill(t, o) { return t.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
 
   /* 1. the road: steady stretching, a = e^{-n}; odometer fraction = 1 - e^{-n} */
@@ -354,6 +358,8 @@ footer p { margin: 0; }
     $("walker").setAttribute("cx", x); $("walker-t").setAttribute("x", Math.max(x, 110)); $("road-done").setAttribute("x2", x);
     dots.forEach(function (d) { d[0].setAttribute("cx", 450 + d[1] * Math.max(110 * Math.exp(-n / 2.2), 1.2)); });
     var m = f < 0.6 ? S.r1m0 : (f < 0.97 ? S.r1m1 : S.r1m2);
+    follow("road-scroll", x, 0, 900);
+    if (n < 0.05) { $("r-road").innerHTML = S.r1z; return; }
     $("r-road").innerHTML = fill(S.r1, { f: big(Math.exp(n)), p: num(100 * f, f > 0.999 ? 3 : 1), m: m });
   }
   $("s-road").addEventListener("input", road); road();
@@ -367,23 +373,24 @@ footer p { margin: 0; }
     $("bal-patch").setAttribute("d", "M" + x1 + " " + y + " A" + R + " " + R + " 0 " + (th > Math.PI / 2 ? 1 : 0) + " 1 " + x2 + " " + y);
     var v = om > 0.004 ? S.v0 : (om > 1e-3 ? S.v1 : (om > 1e-4 ? S.v2 : S.v3));
     var km = 2 * 6371 / ratio, mag = Math.pow(10, Math.floor(Math.log10(km)) - 1); km = Math.round(km / mag) * mag;
-    $("r-bal").innerHTML = fill(ratio < 1 ? S.r3s : S.r3, { c: small(om), n: ratio < 10 ? num(ratio, 1) : big(Math.round(ratio)), km: (km >= 10 ? big(km) : num(km, 1)) + " " + S.km, v: v });
+    $("r-bal").innerHTML = fill(ratio < 1 ? S.r3s : S.r3, { c: small(om), n: ratio < 10 ? num(ratio, 1) : big(Math.round(ratio)), km: (km >= 10 ? big(km) : num(km, 1)) + "\u00a0" + S.km, v: v });
   }
   $("s-bal").addEventListener("input", balloon); balloon();
 
   /* 4a. the hill */
   var ball = $("hill-ball"), running = false;
-  function hillEnd() { ball.setAttribute("cx", 760); ball.setAttribute("cy", 196); ball.setAttribute("r", 22); ball.setAttribute("opacity", 1); }
+  function hillEnd() { follow("hill-scroll", 760, 250, 650); ball.setAttribute("cx", 760); ball.setAttribute("cy", 196); ball.setAttribute("r", 22); ball.setAttribute("opacity", 1); }
   $("hill-play").addEventListener("click", function () {
     if (running) return;
     if (reduce) { hillEnd(); return; }
     running = true; var t0 = null;
     function step(ts) {
       if (!t0) t0 = ts; var t = (ts - t0) / 1000;
-      if (t < 1.2) { ball.setAttribute("cx", 120 + 190 * (t / 1.2)); ball.setAttribute("cy", 180); ball.setAttribute("r", 9); ball.setAttribute("opacity", 1); }
-      else if (t < 2.2) { var u = (t - 1.2); ball.setAttribute("cx", 310 + 360 * u); ball.setAttribute("opacity", 0.12 + 0.2 * Math.abs(Math.sin(u * 9))); }
+      if (t < 1.2) { ball.setAttribute("cx", 318 + 3 * Math.sin(t * 25)); ball.setAttribute("cy", 180); ball.setAttribute("r", 9); ball.setAttribute("opacity", 1); }
+      else if (t < 2.2) { var u = (t - 1.2); ball.setAttribute("cx", 318 + 352 * u); ball.setAttribute("opacity", 0.12 + 0.2 * Math.abs(Math.sin(u * 9))); }
       else if (t < 4.2) { var w = (t - 2.2) / 2; ball.setAttribute("opacity", 1); ball.setAttribute("cx", 670 + 90 * w); ball.setAttribute("cy", 181 + 15 * w); ball.setAttribute("r", 9 + 13 * w); }
       else { hillEnd(); running = false; return; }
+      follow("hill-scroll", +ball.getAttribute("cx"), 250, 650);
       requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -392,7 +399,7 @@ footer p { margin: 0; }
   /* 4b. the rulebooks */
   function rule(hh) {
     $("rule-hh").setAttribute("aria-pressed", hh ? "true" : "false"); $("rule-t").setAttribute("aria-pressed", hh ? "false" : "true");
-    $("bar-s").setAttribute("width", hh ? 316 : 6); $("bar-l").setAttribute("width", hh ? 6 : 316);
+    $("bar-s").style.width = hh ? "100%" : "2%"; $("bar-l").style.width = hh ? "2%" : "100%";
     $("bar-st").textContent = hh ? S.bar_fav : S.bar_dis; $("bar-lt").textContent = hh ? S.bar_dis : S.bar_fav;
     $("r-rule").innerHTML = hh ? S.r4_hh : S.r4_t;
   }
